@@ -9,13 +9,13 @@ p.add("sara");
 //nbr du participant
 console.log(p.size);
 //demander un prenom et voir si inscrit
-let b = prompt("Saisir votre prénom :");
+/*let b = prompt("Saisir votre prénom :");
 
 if (b !== null) {
     console.log(p.has(prenomFormate)); 
 } else {
     console.log("Saisie annulée.");
-}
+}*/
 
 //delete omar if exist
 console.log("omar existe ?", p.delete("omar"));
@@ -48,4 +48,56 @@ for (const [produit, quantite] of stock.entries()){
 console.log(stock);
 
 //6:
-console.log(sum(stock));
+let total = 0;
+for (let quantite of stock.values()){
+    total+=quantite;
+}
+console.log("le total :", total);
+
+//ex3:
+const ateliers = new Map();
+ateliers.set("js", new Set());
+ateliers.set("python", new Set());
+ateliers.set("reseaux", new Set());
+
+//2:
+ateliers.get("js").add("Ali");
+ateliers.get("js").add("Sara");
+ateliers.get("python").add("lina");
+ateliers.get("reseaux").add("omar");
+
+//3:
+console.log(ateliers.get("js").size);
+ateliers.get("js").add("Ali");
+console.log(ateliers.get("js"));
+console.log(ateliers.get("js").size);
+
+//4:
+let a = prompt("saisir un atelier");
+let n = prompt("saisir votre nom");
+
+if(ateliers.has(a)){
+    ateliers.get(a).add(n);
+    console.log("inscrit")
+}else{
+    console.log("introuvable")
+}
+//5
+for(let [n,i] of ateliers){
+    console.log(n + " : "+i.size + "inscrits");
+}
+//6
+if(ateliers.get("js").has("sara")){
+    ateliers.get("js").delete("sara");
+    console.log("supprimer");
+}
+//7
+let maxx = 0;
+let nA;
+for(let [n,i] of ateliers){
+    if(i.size > maxx){
+        maxi = i.size;
+        nA=n;
+    }
+}
+console.log(nA);
